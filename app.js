@@ -819,23 +819,51 @@ function tttPickX(b, gift, rnd){          // normal rounds: pure random. Gift ro
   }
 })();
 
-// ---- photobooth camera: click it to flash and show all the booth photos ----
+// ---- photobooth camera: click it to play a little "video" of the booth photos ----
 (function(){
   const book=document.getElementById("book"); if(!book) return;
-  let ov=null;
-  function close(){ if(!ov) return; const o=ov; ov=null; document.removeEventListener("keydown",onKey,true);
+  let ov=null, raf=0;
+  const DUR=2.6, KB=["kbA","kbB","kbC","kbD"];
+  function close(){ if(!ov) return; const o=ov; ov=null; cancelAnimationFrame(raf); document.removeEventListener("keydown",onKey,true);
     o.style.transition="opacity .3s"; o.style.opacity=0; setTimeout(()=>o.remove(),320); }
-  function onKey(e){ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } }
+  function onKey(e){ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key==="ArrowRight"){ e.stopPropagation(); ov&&ov._go(1); } else if(e.key==="ArrowLeft"){ e.stopPropagation(); ov&&ov._go(-1); } else if(e.key===" "){ e.preventDefault(); e.stopPropagation(); ov&&ov._toggle(); } }
   function open(){
     if(ov) return;
-    const pics=window.CAMPICS||[];
-    ov=document.createElement("div"); ov.className="camov";
-    ov.innerHTML='<div class="cflash"></div><button class="cx" aria-label="Close">&times;</button><div class="ctitle">say cheese! <span>\u2665</span></div><div class="cgal"></div><div class="chint">tap anywhere to close</div>';
-    const g=ov.querySelector(".cgal");
-    pics.forEach((src,n)=>{ const f=document.createElement("figure"); f.style.setProperty("--r",((n*37)%9-4)+"deg"); f.style.setProperty("--d",(0.3+n*0.09)+"s");
-      f.innerHTML='<img alt="" src="'+src+'"><figcaption>\u2665</figcaption>'; g.appendChild(f); });
-    ov.addEventListener("click",close);
-    document.body.appendChild(ov); document.addEventListener("keydown",onKey,true);
+    const pics=window.CAMPICS||[]; if(!pics.length) return; const N=pics.length;
+    const o=ov=document.createElement("div"); o.className="camov";
+    o.innerHTML='<div class="cflash"></div><button class="cx" aria-label="Close">&times;</button>'+
+      '<div class="cvid"><div class="cscr"></div><div class="cshut"></div>'+
+      '<div class="crec"><i></i>REC <span class="ctc">00:00</span></div><div class="ccount"></div>'+
+      '<div class="cbar"></div><div class="cend"><b>and many more<br>to come</b><span>\u2665</span><button type="button" class="crep">watch again</button></div>'+
+      '<div class="cpaus">\u275A\u275A</div><button class="cnav cprev" aria-label="Previous">\u2039</button><button class="cnav cnext" aria-label="Next">\u203A</button></div>'+
+      '<div class="chint">tap the photo to pause \u00b7 tap outside to close</div>';
+    const scr=o.querySelector(".cscr"), bar=o.querySelector(".cbar"), cnt=o.querySelector(".ccount"), tc=o.querySelector(".ctc"), vid=o.querySelector(".cvid"), end=o.querySelector(".cend");
+    const imgs=pics.map((src,n)=>{ const im=document.createElement("img"); im.alt=""; im.src=src; im.className=KB[n%4]; scr.appendChild(im); const s=document.createElement("i"); bar.appendChild(s); return im; });
+    const segs=[...bar.children];
+    let idx=-1, t=0, paused=false, last=0, finished=false, ord=[];
+    function shuffle(){ const pool=[]; for(let k=0;k<N-1;k++) pool.push(k); for(let k=pool.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [pool[k],pool[j]]=[pool[j],pool[k]]; } ord=pool.concat([N-1]); }
+    shuffle();
+    function show(n){
+      idx=n; t=0; finished=false; end.classList.remove("on"); vid.classList.remove("fin");
+      imgs.forEach((im,k)=>{ const on=k===ord[n]; im.classList.toggle("on",on); if(on){ im.className=KB[n%4]+" on"; im.style.animation="none"; void im.offsetWidth; im.style.animation=""; } });
+      segs.forEach((s,k)=>{ s.style.setProperty("--p",k<n?1:0); });
+      cnt.textContent=String(n+1).padStart(2,"0")+" / "+N;
+      const f=o.querySelector(".cshut"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    }
+    function finish(){ finished=true; idx=N-1; vid.classList.add("fin"); end.classList.add("on"); segs.forEach(s=>s.style.setProperty("--p",1)); imgs.forEach(im=>im.classList.remove("on")); }
+    o._go=d=>{ const n=finished&&d>0?0:idx+d; if(n<0) return show(0); if(n>=N) return finish(); show(n); };
+    o._toggle=()=>{ paused=!paused; o.classList.toggle("paused",paused); };
+    function tick(ts){ if(!ov||ov!==o) return; const dt=last?Math.min(.5,(ts-last)/1000):0; last=ts;
+      if(!paused&&!finished&&idx>=0){ t+=dt; segs[idx].style.setProperty("--p",Math.min(1,t/DUR)); const sec=Math.floor((idx*DUR+t)); tc.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); if(t>=DUR) (idx+1>=N?finish():show(idx+1)); }
+      raf=requestAnimationFrame(tick); }
+    o.addEventListener("click",e=>{
+      if(e.target.closest(".cprev")){ e.stopPropagation(); o._go(-1); return; }
+      if(e.target.closest(".cnext")){ e.stopPropagation(); o._go(1); return; }
+      if(e.target.closest(".crep")){ e.stopPropagation(); shuffle(); show(0); return; }
+      if(e.target.closest(".cvid")){ e.stopPropagation(); if(!finished) o._toggle(); return; }
+      close(); });
+    document.body.appendChild(o); document.addEventListener("keydown",onKey,true);
+    setTimeout(()=>{ if(ov===o) show(0); },420); raf=requestAnimationFrame(tick);
   }
   book.addEventListener("click",e=>{ if(e.target.closest(".cam")){ e.stopPropagation(); open(); } },true);
   book.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".cam")){ e.preventDefault(); e.stopPropagation(); open(); } },true);
