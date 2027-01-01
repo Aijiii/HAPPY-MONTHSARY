@@ -543,7 +543,7 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .booth .garl{ position:absolute; left:0; top:0; width:100%; height:7em; pointer-events:none; overflow:visible; filter:drop-shadow(0 .12em .12em rgba(90,18,22,.18)); }
 .booth .gb .gg{ opacity:.0; filter:blur(.28px); transform-origin:center; transform-box:fill-box; animation:bglow 2.8s ease-in-out infinite; animation-delay:var(--d); }
 .booth .gl{ position:absolute; pointer-events:none; opacity:0; filter:drop-shadow(0 0 .25em rgba(255,255,255,.95)); animation:bglint 3.4s ease-in-out infinite; animation-delay:var(--d); }
-.booth .cam{ position:absolute; left:35.3em; top:19.4em; width:5.6em; text-align:center; transform:rotate(7deg); pointer-events:none; filter:drop-shadow(.12em .22em .22em rgba(0,0,0,.28)); }
+.booth .cam{ position:absolute; left:35.3em; top:19.4em; width:5.6em; text-align:center; transform:rotate(7deg); pointer-events:auto; cursor:pointer; outline:0; animation:camw 3.6s ease-in-out infinite; z-index:5; filter:drop-shadow(.12em .22em .22em rgba(0,0,0,.28)); }
 .booth .cam svg{ width:100%; display:block; }
 .booth .cam span{ display:block; margin-top:.1em; font:600 1.45em/1 'Caveat',cursive; color:#8a1d28; filter:none; text-shadow:0 0 .4em #fffaf7,0 0 .4em #fffaf7; }
 .booth .orn{ position:absolute; pointer-events:none; }
@@ -661,3 +661,29 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .owsheet{ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 14%),radial-gradient(#f1d6d3 1.2px,transparent 1.6px) 0 0/22px 22px,#fffaf3; }
 .owsheet::after,.owsheet .tpl,.owsheet .tpr{ display:none; }
 .owsheet .owbody p{ line-height:1.55; margin:0 0 1.15em; padding-left:0; }
+
+@keyframes camw{ 0%,86%,100%{ transform:rotate(7deg) scale(1); } 90%{ transform:rotate(1deg) scale(1.1); } 94%{ transform:rotate(12deg) scale(1.1); } 97%{ transform:rotate(5deg) scale(1.04); } }
+.booth .cam:hover{ animation:none; transform:rotate(4deg) scale(1.12); }
+.camov{ position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh; padding:3vh 3vw; background:rgba(70,18,28,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); cursor:zoom-out; animation:camin .35s ease both; overflow:auto; }
+@keyframes camin{ from{ opacity:0; } to{ opacity:1; } }
+.camov .cflash{ position:fixed; inset:0; background:#fff; pointer-events:none; animation:cfl .7s ease-out forwards; }
+@keyframes cfl{ 0%{ opacity:.95; } 100%{ opacity:0; } }
+.camov .cx{ position:fixed; right:16px; top:12px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.9); color:#8a1d28; font:28px/40px Georgia,serif; cursor:pointer; padding:0; }
+.camov .ctitle{ font:400 clamp(38px,7vw,64px)/1 'Great Vibes','Mrs Saint Delafield',cursive; color:#fff3e0; text-shadow:0 2px 12px rgba(0,0,0,.4); }
+.camov .ctitle span{ color:#f0a3ac; font-size:.6em; }
+.camov .cgal{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:clamp(12px,2.2vw,28px); max-width:1100px; }
+.camov figure{ margin:0; background:#fffdf8; padding:10px 10px 0; box-shadow:0 10px 28px rgba(0,0,0,.45); transform:rotate(var(--r)); animation:cpop .7s cubic-bezier(.2,1.2,.3,1) var(--d) both; cursor:default; }
+.camov figure img{ display:block; height:clamp(120px,30vh,280px); width:auto; }
+.camov figure.op img{ border-radius:50% / 42%; width:clamp(100px,19vh,190px); height:clamp(130px,26vh,250px); object-fit:cover; }
+.camov figure.hp img{ border-radius:.4em; height:clamp(120px,26vh,230px); width:clamp(110px,22vh,205px); object-fit:cover; }
+.camov figcaption{ padding:8px 0 10px; text-align:center; font:600 20px/1 'Caveat',cursive; color:#8a1d28; }
+@keyframes cpop{ from{ opacity:0; transform:translateY(50px) rotate(0) scale(.6); } to{ opacity:1; transform:rotate(var(--r)) scale(1); } }
+.camov .chint{ font:500 15px/1 'Outfit',system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,238,230,.7); }
+
+.camov{ justify-content:flex-start; padding-top:max(3vh,18px); }
+.camov .cgal{ max-width:1180px; gap:clamp(10px,1.6vw,20px); padding-bottom:3vh; }
+.camov figure,.camov figure.op,.camov figure.hp{ padding:7px 7px 0; }
+.camov figure img,.camov figure.op img,.camov figure.hp img{ width:clamp(92px,12.4vw,158px); height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:2px; }
+.camov figcaption{ padding:5px 0 7px; font:16px/1 'Outfit',sans-serif; color:#e9788a; }
+@media (max-width:600px){ .camov .cgal{ gap:10px; } .camov figure img{ width:28vw; } }
+.camov figure img,.camov figure.op img,.camov figure.hp img{ width:clamp(92px,10.6vw,136px); } @media (max-width:600px){ .camov figure img{ width:28vw; } }
