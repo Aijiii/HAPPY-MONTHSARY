@@ -483,7 +483,7 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .stk .s2{ transform:rotate(-7deg) translate(-.4em,.2em); }
 .stk .s3{ transform:rotate(9deg) translate(.6em,.4em); }
 .stk:hover .s0,.stk:focus-visible .s0{ transform:rotate(0deg) translateY(-.3em); }
-.stk .s0.toss{ transform:translate(-75%,-12%) rotate(-24deg); opacity:0; }
+.stk .s0.toss{ transform:translate(var(--tx,-75%),var(--ty,-12%)) rotate(var(--tr,-24deg)); opacity:0; }
 .stk.still .sc{ transition:none; }
 
 
@@ -664,26 +664,29 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 
 @keyframes camw{ 0%,86%,100%{ transform:rotate(7deg) scale(1); } 90%{ transform:rotate(1deg) scale(1.1); } 94%{ transform:rotate(12deg) scale(1.1); } 97%{ transform:rotate(5deg) scale(1.04); } }
 .booth .cam:hover{ animation:none; transform:rotate(4deg) scale(1.12); }
-.camov{ position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh; padding:3vh 3vw; background:rgba(70,18,28,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); cursor:zoom-out; animation:camin .35s ease both; overflow:auto; }
-@keyframes camin{ from{ opacity:0; } to{ opacity:1; } }
-.camov .cflash{ position:fixed; inset:0; background:#fff; pointer-events:none; animation:cfl .7s ease-out forwards; }
-@keyframes cfl{ 0%{ opacity:.95; } 100%{ opacity:0; } }
-.camov .cx{ position:fixed; right:16px; top:12px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.9); color:#8a1d28; font:28px/40px Georgia,serif; cursor:pointer; padding:0; }
-.camov .ctitle{ font:400 clamp(38px,7vw,64px)/1 'Great Vibes','Mrs Saint Delafield',cursive; color:#fff3e0; text-shadow:0 2px 12px rgba(0,0,0,.4); }
-.camov .ctitle span{ color:#f0a3ac; font-size:.6em; }
-.camov .cgal{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:clamp(12px,2.2vw,28px); max-width:1100px; }
-.camov figure{ margin:0; background:#fffdf8; padding:10px 10px 0; box-shadow:0 10px 28px rgba(0,0,0,.45); transform:rotate(var(--r)); animation:cpop .7s cubic-bezier(.2,1.2,.3,1) var(--d) both; cursor:default; }
-.camov figure img{ display:block; height:clamp(120px,30vh,280px); width:auto; }
-.camov figure.op img{ border-radius:50% / 42%; width:clamp(100px,19vh,190px); height:clamp(130px,26vh,250px); object-fit:cover; }
-.camov figure.hp img{ border-radius:.4em; height:clamp(120px,26vh,230px); width:clamp(110px,22vh,205px); object-fit:cover; }
-.camov figcaption{ padding:8px 0 10px; text-align:center; font:600 20px/1 'Caveat',cursive; color:#8a1d28; }
-@keyframes cpop{ from{ opacity:0; transform:translateY(50px) rotate(0) scale(.6); } to{ opacity:1; transform:rotate(var(--r)) scale(1); } }
-.camov .chint{ font:500 15px/1 'Outfit',system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,238,230,.7); }
 
-.camov{ justify-content:flex-start; padding-top:max(3vh,18px); }
-.camov .cgal{ max-width:1180px; gap:clamp(10px,1.6vw,20px); padding-bottom:3vh; }
-.camov figure,.camov figure.op,.camov figure.hp{ padding:7px 7px 0; }
-.camov figure img,.camov figure.op img,.camov figure.hp img{ width:clamp(92px,12.4vw,158px); height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:2px; }
-.camov figcaption{ padding:5px 0 7px; font:16px/1 'Outfit',sans-serif; color:#e9788a; }
-@media (max-width:600px){ .camov .cgal{ gap:10px; } .camov figure img{ width:28vw; } }
-.camov figure img,.camov figure.op img,.camov figure.hp img{ width:clamp(92px,10.6vw,136px); } @media (max-width:600px){ .camov figure img{ width:28vw; } }
+
+/* camera: polaroid stack */
+.camov{ position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3vh; padding:2vh 3vw; background:radial-gradient(ellipse at 50% 40%,rgba(120,30,48,.86),rgba(40,8,16,.94)); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); cursor:zoom-out; animation:camin .35s ease both; overflow:hidden; }
+@keyframes camin{ from{ opacity:0; } to{ opacity:1; } }
+.camov .cflash{ position:fixed; inset:0; background:#fff; pointer-events:none; z-index:80; animation:cfl .7s ease-out forwards; }
+@keyframes cfl{ 0%{ opacity:.95; } 100%{ opacity:0; } }
+.camov .cx{ position:fixed; right:16px; top:12px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.9); color:#8a1d28; font:28px/40px Georgia,serif; cursor:pointer; padding:0; z-index:90; }
+.camov .ctitle{ font:400 clamp(36px,6.5vh,60px)/1 'Great Vibes','Mrs Saint Delafield',cursive; color:#fff3e0; text-shadow:0 2px 12px rgba(0,0,0,.4); animation:ttl .8s .3s both; }
+@keyframes ttl{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; } }
+.camov .ctitle span{ color:#f0a3ac; font-size:.6em; }
+.camov .cstack{ position:relative; width:min(66vw,calc(52vh*0.78),330px); aspect-ratio:3/4.05; }
+.camov .cc{ position:absolute; inset:0; margin:0; background:#fffdf8; padding:3.4% 3.4% 0; box-shadow:0 .3em .9em rgba(0,0,0,.32),0 0 0 1px rgba(120,60,70,.14); cursor:pointer; display:flex; flex-direction:column;
+  transform:rotate(var(--r)) translate(var(--ox),var(--oy)); transition:transform .5s cubic-bezier(.5,0,.8,.6),opacity .5s ease; animation:cfly 1s cubic-bezier(.2,.9,.25,1.05) var(--d) backwards; }
+@keyframes cfly{ from{ opacity:0; transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.55); } 12%{ opacity:1; } to{ opacity:1; transform:rotate(var(--r)) translate(var(--ox),var(--oy)); } }
+.camov .cc img{ display:block; width:100%; flex:1; min-height:0; object-fit:cover; }
+.camov .cc figcaption{ flex:none; text-align:center; font:22px/1 'Outfit',sans-serif; color:#e9788a; padding:3% 0 4%; }
+.camov .cc.toss{ transform:translate(var(--tx),var(--ty)) rotate(var(--tr)); opacity:0; animation:none; }
+.camov .ccnt{ min-height:18px; font:600 14px/1 'Outfit',system-ui,sans-serif; letter-spacing:.2em; color:rgba(255,238,230,.75); }
+.camov .chint{ font:500 13px/1 'Outfit',system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,238,230,.6); text-align:center; transition:opacity .4s; }
+.camov .cend{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; color:#fff3e0; opacity:0; pointer-events:none; transition:opacity .6s; z-index:60; }
+.camov .cend.on{ opacity:1; pointer-events:auto; }
+.camov .cend b{ font:400 clamp(44px,8vh,72px)/1.05 'Great Vibes','Mrs Saint Delafield',cursive; font-weight:400; text-shadow:0 2px 14px rgba(0,0,0,.4); }
+.camov .cend span{ font-size:44px; color:#f3a1ab; animation:cbeat 1.3s ease-in-out infinite; }
+@keyframes cbeat{ 50%{ transform:scale(1.22); } }
+.camov .crep{ border:1.5px solid rgba(255,243,224,.85); background:transparent; color:#fff3e0; font:500 14px/1 'Outfit',sans-serif; letter-spacing:.16em; text-transform:uppercase; padding:11px 20px; border-radius:24px; cursor:pointer; }
