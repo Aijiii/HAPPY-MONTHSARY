@@ -690,3 +690,10 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .camov .cend span{ font-size:44px; color:#f3a1ab; animation:cbeat 1.3s ease-in-out infinite; }
 @keyframes cbeat{ 50%{ transform:scale(1.22); } }
 .camov .crep{ border:1.5px solid rgba(255,243,224,.85); background:transparent; color:#fff3e0; font:500 14px/1 'Outfit',sans-serif; letter-spacing:.16em; text-transform:uppercase; padding:11px 20px; border-radius:24px; cursor:pointer; }
+
+/* bouquet caption */
+.bq .bqm{ position:absolute; left:5.5em; right:5.5em; bottom:1.7em; padding:1em 1.2em .9em; text-align:center; background:#fffaf3 repeating-linear-gradient(0deg,transparent 0 1.7em,rgba(201,81,95,.12) 1.7em 1.75em); border:.13em dashed rgba(167,45,62,.4); border-radius:.6em; box-shadow:0 .25em .7em rgba(160,50,70,.2); transform:rotate(-1deg); z-index:3; }
+.bq .bqt{ position:absolute; left:50%; top:-.95em; width:6.5em; height:1.7em; margin-left:-3.25em; background:repeating-linear-gradient(135deg,rgba(244,160,176,.92) 0 .5em,rgba(255,238,240,.92) .5em 1em); box-shadow:0 .1em .2em rgba(0,0,0,.18); transform:rotate(2deg); clip-path:polygon(3% 0,97% 8%,100% 100%,0 92%); }
+.bq .bqm p{ margin:0; font:500 1.75em/1.25 'Caveat','Segoe Print',cursive; color:#5a1b22; }
+.bq .bqm b{ display:block; margin-top:.15em; font:400 2.5em/1.15 'Great Vibes','Mrs Saint Delafield',cursive; color:#a02a35; font-weight:400; }
+.bq .bqm u{ text-decoration:none; font:.6em 'Outfit',sans-serif; color:#e9788a; vertical-align:.3em; }
