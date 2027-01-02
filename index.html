@@ -6,7 +6,7 @@
 <title>Written in the Stars, Sealed with a Kiss</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mrs+Saint+Delafield&family=Caveat:wght@500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=30">
 <script>document.documentElement.classList.add('has-intro')</script>
 <style>
 #intro{display:none}
@@ -39,6 +39,21 @@
 .ready .in-btn{color:#f6ecd4;border-color:rgba(227,194,125,.75);cursor:pointer;animation:inPulse 2.2s ease-in-out infinite}
 .ready .in-btn:hover,.in-btn:focus-visible{background:rgba(227,194,125,.16);outline:none}
 @keyframes inPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,194,125,.0)}50%{box-shadow:0 0 1.1rem 0 rgba(227,194,125,.4)}}
+
+.in-lock{display:none;flex-direction:column;align-items:center;margin-top:clamp(1rem,3.4vmin,1.8rem)}
+.locked .in-lock{display:flex}
+.locked .in-bar,.locked .in-btn{display:none}
+.in-lk{width:clamp(22px,4.4vmin,32px);margin-bottom:.7rem;fill:none;stroke:#e3c27d;stroke-width:2;stroke-linecap:round}
+.in-on{font:500 clamp(10px,1.9vmin,13px)/1.4 'Outfit',system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:#d9b56a}
+.in-d{margin-top:.5rem;font:400 clamp(24px,5.4vmin,38px)/1.1 'Great Vibes','Mrs Saint Delafield',cursive;color:#f6ecd4}
+.in-cd{display:flex;gap:clamp(7px,2.2vmin,14px);margin-top:clamp(1rem,3.2vmin,1.6rem)}
+.in-cd div{min-width:clamp(56px,15vmin,84px);padding:.75em .3em .6em;border:1px solid rgba(227,194,125,.5);border-radius:.7em;background:rgba(0,0,0,.2);box-shadow:inset 0 0 1rem rgba(227,194,125,.06)}
+.in-cd b{display:block;font:500 clamp(24px,6.2vmin,40px)/1 'Outfit',system-ui,sans-serif;color:#f6ecd4;font-variant-numeric:tabular-nums}
+.in-cd small{display:block;margin-top:.5em;font:500 clamp(8px,1.5vmin,10px)/1 'Outfit',system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#d9b56a}
+.in-wait{margin-top:clamp(1rem,3vmin,1.5rem);font:400 clamp(20px,3.6vmin,26px)/1 'Caveat',cursive;color:rgba(246,236,212,.75)}
+.in-lock.done .in-cd,.in-lock.done .in-on,.in-lock.done .in-d{opacity:0;transition:opacity .6s}
+.in-yay{display:none;font:400 clamp(34px,8vmin,60px)/1.05 'Great Vibes','Mrs Saint Delafield',cursive;color:#f3d9a0;margin-top:.3em;animation:inBeat 1.4s ease-in-out infinite}
+.in-lock.done .in-yay{display:block}
 .has-intro .stage{animation-play-state:paused}
 .has-intro.opened .stage{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){#intro::before,.ready .in-heart,.ready .in-btn{animation:none}.in-heart path{animation:none;stroke-dashoffset:0;fill:rgba(194,51,74,.9)}}
@@ -48,19 +63,40 @@
 <div id="intro" role="dialog" aria-label="Loading"><div class="in-c">
 <svg class="in-heart" viewBox="0 0 64 58" aria-hidden="true"><path pathLength="1" d="M32 54C10 38 3 27 3 17 3 9 9 3 17 3c6 0 11 3 15 9 4-6 9-9 15-9 8 0 14 6 14 14 0 10-7 21-29 37z"/></svg>
 <div class="in-t">Written in the Stars,</div><div class="in-s">Sealed with a Kiss</div>
+<div class="in-lock"><svg class="in-lk" viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="11" width="18" height="14" rx="3"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg>
+<div class="in-on">your gift opens on</div><div class="in-d">January 4, 2027</div>
+<div class="in-cd"><div><b data-u="d">00</b><small>days</small></div><div><b data-u="h">00</b><small>hours</small></div><div><b data-u="m">00</b><small>minutes</small></div><div><b data-u="s">00</b><small>seconds</small></div></div>
+<div class="in-wait">good things come to those who wait &#9829;</div><div class="in-yay">Happy Monthsary, lav &#9829;</div></div>
 <div class="in-bar"><i></i></div><button class="in-btn" type="button" disabled>loading&hellip;</button></div></div>
 <script>
 (function(){
   var root=document.documentElement,intro=document.getElementById('intro'),btn=intro.querySelector('.in-btn'),bar=intro.querySelector('.in-bar i');
   var t0=Date.now(),loaded=false,fontsOk=false,ready=false,p=8;
   var tick=setInterval(function(){ if(ready) return; p+=(92-p)*.07; bar.style.width=p+'%'; },180);
+  var TARGET=new Date('2027-01-04T00:00:00+08:00').getTime();
+  var lockEl=intro.querySelector('.in-lock'),cdB={};[].forEach.call(lockEl.querySelectorAll('[data-u]'),function(e){cdB[e.getAttribute('data-u')]=e;});
+  function pad(n){return (n<10?'0':'')+n;}
+  var peek=/[?&]peek=aijay/.test(location.search);
+  if(!peek&&Date.now()<TARGET){
+    intro.classList.add('locked'); root.classList.add('is-locked');
+    var lastTap=0;
+    function bypass(e){ var n=Date.now(); if(n-lastTap<450){ lastTap=0; clearInterval(cd); intro.classList.remove('locked'); root.classList.remove('is-locked'); if(e&&e.preventDefault)e.preventDefault(); if(ready){ try{btn.focus({preventScroll:true});}catch(_){} } } else lastTap=n; }
+    lockEl.addEventListener('pointerup',bypass);
+    var cd=setInterval(function(){
+      var ms=TARGET-Date.now();
+      if(ms<=0){ clearInterval(cd); ['d','h','m','s'].forEach(function(k){cdB[k].textContent='00';}); lockEl.classList.add('done');
+        setTimeout(function(){ intro.classList.remove('locked'); root.classList.remove('is-locked'); if(ready){ btn.focus({preventScroll:true}); } },2600); return; }
+      var s=Math.floor(ms/1000);
+      cdB.d.textContent=pad(Math.floor(s/86400)); cdB.h.textContent=pad(Math.floor(s%86400/3600)); cdB.m.textContent=pad(Math.floor(s%3600/60)); cdB.s.textContent=pad(s%60);
+    },250);
+  }
   function check(){
     if(ready||!loaded||!fontsOk) return;
     var wait=Math.max(0,1700-(Date.now()-t0));
     setTimeout(function(){ ready=true; clearInterval(tick); bar.style.width='100%'; intro.classList.add('ready'); btn.disabled=false; btn.textContent='tap to open'; btn.focus({preventScroll:true}); },wait);
   }
   function openBook(){
-    if(!ready||intro.classList.contains('go')) return;
+    if(!ready||intro.classList.contains('go')||intro.classList.contains('locked')) return;
     root.classList.add('opened'); intro.classList.add('go');
     setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); },1000);
   }
@@ -72,6 +108,6 @@
 </script>
 <div class="stage"><div class="book" id="book"></div></div>
 <div class="ui"><button id="prev" aria-label="Previous">‹</button><span id="count" style="display:none">Cover</span><button id="next" aria-label="Next">›</button></div>
-<script src="photos.js?v=5"></script><script src="app.js?v=35"></script>
+<script src="photos.js?v=5"></script><script src="app.js?v=38"></script>
 </body>
 </html>
