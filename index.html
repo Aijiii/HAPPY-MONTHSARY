@@ -79,9 +79,6 @@
   var peek=/[?&]peek=aijay/.test(location.search);
   if(!peek&&Date.now()<TARGET){
     intro.classList.add('locked'); root.classList.add('is-locked');
-    var lastTap=0;
-    function bypass(e){ var n=Date.now(); if(n-lastTap<450){ lastTap=0; clearInterval(cd); intro.classList.remove('locked'); root.classList.remove('is-locked'); if(e&&e.preventDefault)e.preventDefault(); if(ready){ try{btn.focus({preventScroll:true});}catch(_){} } } else lastTap=n; }
-    lockEl.addEventListener('pointerup',bypass);
     var cd=setInterval(function(){
       var ms=TARGET-Date.now();
       if(ms<=0){ clearInterval(cd); ['d','h','m','s'].forEach(function(k){cdB[k].textContent='00';}); lockEl.classList.add('done');
@@ -108,6 +105,6 @@
 </script>
 <div class="stage"><div class="book" id="book"></div></div>
 <div class="ui"><button id="prev" aria-label="Previous">‹</button><span id="count" style="display:none">Cover</span><button id="next" aria-label="Next">›</button></div>
-<script src="photos.js?v=5"></script><script src="app.js?v=40"></script>
+<script src="photos.js?v=5"></script><script src="app.js?v=41"></script>
 </body>
 </html>
